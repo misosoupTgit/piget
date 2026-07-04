@@ -1,6 +1,4 @@
-//! # piget
-//!
-//! A fast and efficient multi-precision Pi calculation library using Chudnovsky's algorithm and binary splitting.
+// piget
 
 use ibig::{IBig, UBig};
 
@@ -81,22 +79,6 @@ fn sqrt_10005_scaled(prec: usize) -> UBig {
     x
 }
 
-/// Calculates Pi to the specified number of decimal places and returns it as a `String` (e.g., "3.14159...").
-///
-/// Arguments
-/// digits - The number of decimal places to calculate. If `0` is specified, it returns only the integer part `"3"`.
-///
-/// Returns
-/// A String representing the calculated Pi.
-///
-/// Examples
-///
-/// use piget::get_pi;
-///
-/// assert_eq!(get_pi(0), "3");
-/// assert_eq!(get_pi(2), "3.14");
-/// assert_eq!(get_pi(5), "3.14159");
-///
 pub fn get_pi(digits: usize) -> String {
     let terms = (digits as f64 / DIGITS_PER_TERM).ceil() as u64;
 
@@ -132,16 +114,6 @@ pub fn get_pi(digits: usize) -> String {
     format!("{}.{}", &truncated[..1], &truncated[1..])
 }
 
-/// A macro that triggers a compile-time deprecation warning when called without arguments
-/// (which calculates the default "3.14").
-///
-/// # Examples
-/// ```
-/// use piget::get_pi;
-///
-/// // Calling with an argument (no warning)
-/// let pi_10 = get_pi!(10);
-/// ```
 #[macro_export]
 macro_rules! get_pi {
     () => {{
