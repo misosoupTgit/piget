@@ -1,0 +1,10 @@
+[package]
+name = "piget"
+version = "0.1.0"
+edition = "2024"
+description = "Calculate digits of Pi"
+
+[dependencies]
+ibig = "0.3"
+rayon = "1"
+
