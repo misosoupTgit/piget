@@ -3,6 +3,9 @@ name = "piget"
 version = "0.1.0"
 edition = "2024"
 description = "Calculate digits of Pi"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/misosoupTgit/piget"
 
 [dependencies]
 ibig = "0.3"
